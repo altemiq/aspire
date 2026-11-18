@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <VerAspire_Hosting_Minor>17.0</VerAspire_Hosting_Minor>
-    <VerAspire_Hosting>$(VerAspire_Hosting_Minor).0-preview.1.26555.11</VerAspire_Hosting>
+    <VerAspire_Hosting>$(VerAspire_Hosting_Minor).0</VerAspire_Hosting>
   </PropertyGroup>
 
 </Project>

@@ -3,7 +3,7 @@
 
   <PropertyGroup>
     <NetCurrent>net10.0</NetCurrent>
-    <NetNext>net10.0</NetNext>
+    <NetNext>net11.0</NetNext>
     <LangVersion>preview</LangVersion>
     <SharedDir>$(MSBuildThisFileDirectory)/src/Shared/</SharedDir>
     <ImplicitUsings>enable</ImplicitUsings>
