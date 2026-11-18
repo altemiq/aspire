@@ -13,13 +13,16 @@
     <PackageReference Include="Aspire.Hosting" />
     
     <!-- The gRPC reference here should line up with the gRPC references in Aspire.Hosting -->
-    <PackageReference Include="Grpc.HealthCheck" VersionOverride="2.80.0" />
+    <PackageReference Include="Grpc.HealthCheck" VersionOverride="2.83.0" />
     
     <!-- Keep this up to date with https://github.com/fullstorydev/grpcui -->
     <PackageReference Include="Tool.Grpc.UI" VersionOverride="1.5.2" />
     
     <!-- This should match the latest major version of Microsoft.Extensions.* from Aspire.Hosting -->
-    <PackageReference Include="Microsoft.Extensions.DependencyModel" VersionOverride="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" VersionOverride="10.0.15" />
+
+    <!-- Update to lowest non-vunerable NuGet version -->
+    <PackageReference Include="NuGet.Configuration" VersionOverride="5.11.5" />
 
     <!-- polyfills for overload resolution -->
     <PackageReference Include="PolySharp">

@@ -27,7 +27,7 @@ var database = builder
     .AddDatabase($"{DatabaseServer}-database")
     .WithTleExtension("uuid_v7");
 
-_ = builder.AddProject<Projects.Postgres_ApiService>("apiservice")
+_ = builder.AddDotnetProject("apiservice", "..\\Postgres.ApiService\\Postgres.ApiService.csproj")
     .WithReference(database)
     .WaitFor(database);
 
