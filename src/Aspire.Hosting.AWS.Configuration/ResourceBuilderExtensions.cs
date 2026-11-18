@@ -143,7 +143,7 @@ public static partial class ResourceBuilderExtensions
 
         return builder;
 
-        async Task ProcessProfiles(IServiceProvider services, T configuration, CancellationToken cancellationToken)
+        static async Task ProcessProfiles(IServiceProvider services, T configuration, CancellationToken cancellationToken)
         {
             // get the annotation
             if (configuration.TryGetLastAnnotation<AWSConfigurationFileAnnotation>(out var fileAnnotation))
