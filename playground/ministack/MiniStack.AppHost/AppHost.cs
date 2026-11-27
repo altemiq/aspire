@@ -71,6 +71,29 @@ builder.AddDotnetProject("ministack-apiservice", "..\\MiniStack.ApiService\\Mini
     .WithReference(profiles)
     .WithReference(config);
 
+_ = builder.AddContainer("aws-container", "docker.io/amazon/aws-cli:latest")
+    .WithReference(ministack).WaitFor(ministack)
+    .WithExplicitStart()
+    .WithReference(profiles)
+    .WithReference(config)
+    .WithArgs("s3", "ls");
+
+const string SampleName = "sample.tif";
+
+_ = builder
+    .AddContainer("gdal-container", "ghcr.io/osgeo/gdal:alpine-small-latest")
+    .WithReference(ministack).WaitFor(ministack)
+    .WithExplicitStart()
+    .WithReference(profiles)
+    .WithEnvironment(callback =>
+    {
+        callback.EnvironmentVariables["AWS_VIRTUAL_HOSTING"] = bool.FalseString;
+        callback.EnvironmentVariables["CPL_AWS_CREDENTIALS_FILE"] = callback.EnvironmentVariables[Amazon.Runtime.CredentialManagement.SharedCredentialsFile.SharedCredentialsFileEnvVar];
+        callback.EnvironmentVariables["AWS_S3_ENDPOINT"] = ministack.GetEndpoint(Uri.UriSchemeHttp);
+    })
+    .WithReference(config)
+    .WithArgs("gdalinfo", $"/vsis3/{MirrorBucketName}/{SampleName}");
+
 await builder.Build().RunAsync().ConfigureAwait(false);
 
 #pragma warning disable MA0047, RCS1110, SA1400, SA1649
