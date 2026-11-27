@@ -636,12 +636,38 @@ public static partial class MiniStackBuilderExtensions
             .WithHttpHealthCheck(path: "/api/health")
             .ExcludeFromManifest();
 
+        AddManagementLinks(stackPortContainerBuilder, stackPortContainer.PrimaryEndpoint, "Manage (stackport)");
+
         configureContainer?.Invoke(stackPortContainerBuilder);
 
         stackPortContainerBuilder.WaitFor(builder);
         stackPortContainerBuilder.WithRelationship(builder.Resource, "Manager");
 
         return builder;
+
+        static void AddManagementLinks<T>(IResourceBuilder<T> resourceBuilder, EndpointReference endpoint, string displayText)
+            where T : IResourceWithEndpoints
+        {
+            resourceBuilder.WithHidden();
+
+            resourceBuilder.ApplicationBuilder.OnBeforeStart((@event, ct) =>
+            {
+                foreach (var ministack in @event.Model.Resources.OfType<MiniStackServerResource>())
+                {
+                    resourceBuilder.WithRelationship(ministack, "Manages");
+
+                    resourceBuilder.ApplicationBuilder
+                        .CreateResourceBuilder(ministack)
+                        .WithUrlForEndpoint(endpoint, url =>
+                        {
+                            url.DisplayText = displayText;
+                            url.DisplayOrder = 1;
+                        });
+                }
+
+                return Task.CompletedTask;
+            });
+        }
     }
 
     /// <summary>
