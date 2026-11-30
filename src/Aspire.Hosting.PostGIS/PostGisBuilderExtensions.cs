@@ -155,9 +155,9 @@ public static class PostGisBuilderExtensions
                     throw new InvalidOperationException($"Could not open connection to '{postgisServer.Name}'");
                 }
 
-                foreach (var databaseName in postgisServer.Databases.Keys)
+                foreach (var name in postgisServer.Databases.Keys)
                 {
-                    if (builder.Resources.FirstOrDefault(n => string.Equals(n.Name, databaseName, StringComparison.OrdinalIgnoreCase)) is core::Aspire.Hosting.ApplicationModel.PostgresDatabaseResource postgresDatabase)
+                    if (builder.Resources.FirstOrDefault(n => string.Equals(n.Name, name, StringComparison.OrdinalIgnoreCase)) is core::Aspire.Hosting.ApplicationModel.PostgresDatabaseResource postgresDatabase)
                     {
                         await CreateDatabaseAsync(npgsqlConnection, postgresDatabase, @event.Services, ct).ConfigureAwait(false);
                     }
@@ -175,6 +175,7 @@ public static class PostGisBuilderExtensions
                       .WithEndpoint(port: port, targetPort: 5432, name: PostGisServerResource.PrimaryEndpointName) // Internal port is always 5432.
                       .WithImage(PostGis.PostGisContainerImageTags.Image, PostGis.PostGisContainerImageTags.Tag)
                       .WithImageRegistry(PostGis.PostGisContainerImageTags.Registry)
+                      .WithIconName("DatabaseMultiple")
                       .WithEnvironment("POSTGRES_HOST_AUTH_METHOD", AuthMethod)
                       .WithEnvironment("POSTGRES_INITDB_ARGS", $"--auth-host={AuthMethod} --auth-local={AuthMethod}")
                       .WithEnvironment(context =>

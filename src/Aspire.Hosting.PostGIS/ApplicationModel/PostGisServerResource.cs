@@ -20,4 +20,7 @@ public class PostGisServerResource([ResourceName] string name, ParameterResource
     /// The primary end point name.
     /// </summary>
     internal const string PrimaryEndpointName = "tcp";
+
+    /// <inheritdoc/>
+    public override string ResourceTypeDisplayName => "PostGIS Server";
 }
