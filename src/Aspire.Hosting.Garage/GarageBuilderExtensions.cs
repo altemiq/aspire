@@ -99,6 +99,19 @@ public static partial class GarageBuilderExtensions
         configureContainer?.Invoke(webUIContainerBuilder);
 
         webUIContainerBuilder.WithRelationship(builder.Resource, "WebUI");
+        webUIContainerBuilder.WithHidden();
+        webUIContainerBuilder.ApplicationBuilder.OnBeforeStart((_, _) =>
+        {
+            webUIContainerBuilder.WithRelationship(builder.Resource, "Manages");
+
+            builder.WithUrlForEndpoint(webUIContainer.GetEndpoint("http"), url =>
+            {
+                url.DisplayText = "Manage";
+                url.DisplayOrder = 1;
+            });
+
+            return Task.CompletedTask;
+        });
 
         return builder;
     }
@@ -366,6 +379,7 @@ public static partial class GarageBuilderExtensions
         return builder.AddResource(garageServer)
             .WithImage(Garage.GarageContainerImageTags.Image, Garage.GarageContainerImageTags.Tag)
             .WithImageRegistry(Garage.GarageContainerImageTags.Registry)
+            .WithIconName("Box")
             .WithContainerFiles(
                 "/etc",
                 async (context, cancellationToken) =>

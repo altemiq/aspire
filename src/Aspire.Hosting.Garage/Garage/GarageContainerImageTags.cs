@@ -24,7 +24,7 @@ internal static class GarageContainerImageTags
     /// <summary>
     /// The tag.
     /// </summary>
-    public const string Tag = "v2.5.0";
+    public const string Tag = "v2.6.0";
 
     /// <summary>
     /// The WebUI registry.

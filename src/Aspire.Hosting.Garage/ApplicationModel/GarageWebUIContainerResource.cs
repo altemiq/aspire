@@ -10,4 +10,8 @@ namespace Aspire.Hosting.ApplicationModel;
 /// Represents a container resource for the Garage WebUI.
 /// </summary>
 /// <param name="name">The name of the container resource.</param>
-public class GarageWebUIContainerResource(string name) : ContainerResource(name);
+public class GarageWebUIContainerResource(string name) : ContainerResource(name)
+{
+    /// <inheritdoc/>
+    public override string ResourceTypeDisplayName => "Garage (Web UI)";
+}

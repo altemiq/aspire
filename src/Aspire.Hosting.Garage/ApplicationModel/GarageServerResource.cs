@@ -45,6 +45,9 @@ public class GarageServerResource : ContainerResource, IResourceWithServiceDisco
     /// </summary>
     public ParameterResource PasswordParameter { get; }
 
+    /// <inheritdoc/>
+    public override string ResourceTypeDisplayName => "Garage (AWS)";
+
     /// <summary>
     /// Gets the username reference.
     /// </summary>
