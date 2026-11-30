@@ -96,6 +96,9 @@ public static class ContainerRuntime
                 case (true, "podman"):
                     yield return "/var/run/podman/podman.sock";
                     yield break;
+                case (true, "wslc"):
+                    yield return "/run/containerd/containerd.sock";
+                    yield break;
                 case (true, _):
                     yield return "/var/run/docker.sock";
                     yield break;
