@@ -13,6 +13,9 @@ namespace Aspire.Hosting.ApplicationModel;
 /// <param name="region">The region.</param>
 public class MiniStackServerResource(string name, string region) : ContainerResource(name), IResourceWithServiceDiscovery
 {
+    /// <inheritdoc/>
+    public override string ResourceTypeDisplayName => "MiniStack (AWS)";
+
     /// <summary>
     /// Gets the region.
     /// </summary>

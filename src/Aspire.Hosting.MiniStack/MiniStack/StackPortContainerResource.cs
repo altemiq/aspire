@@ -29,7 +29,7 @@ public class StackPortContainerResource : ContainerResource
     public override string ResourceTypeDisplayName => "stackPort";
 
     /// <summary>
-    /// Gets the primary endpoint for pgAdmin.
+    /// Gets the primary endpoint for stackport.
     /// </summary>
     public EndpointReference PrimaryEndpoint => this.primaryEndpoint.Value;
 }

@@ -150,6 +150,7 @@ public static partial class LocalStackBuilderExtensions
                     context.EnvironmentVariables["LOCALSTACK_SERVICES"] = string.Join(',', localStack.GetServiceNames());
                 }
             })
+            .WithIconName("Stack")
             .WithDockerSock(() => serviceProvider ?? throw new InvalidOperationException())
             .PublishAsContainer();
 

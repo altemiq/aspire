@@ -36,21 +36,28 @@ internal sealed class MiniStackHealthCheck(Func<HttpClient> httpClientFactory) :
         var builder = new UriBuilder(this.Endpoint.Url) { Path = "_ministack/health" };
 
         var httpClient = httpClientFactory();
-
-        using var response = await httpClient.GetAsync(builder.Uri, cancellationToken).ConfigureAwait(false);
-
-        if (!response.IsSuccessStatusCode)
+        MiniStackHealthResponse? healthCheck = default;
+        try
         {
-            return new(context.Registration.FailureStatus, description: $"Health endpoint is not responding with 200 OK, the current status is {response.StatusCode} and the content {await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false)}");
-        }
+            using var response = await httpClient.GetAsync(builder.Uri, cancellationToken).ConfigureAwait(false);
 
-        if (this.Services == default)
+            if (!response.IsSuccessStatusCode)
+            {
+                return new(context.Registration.FailureStatus, description: $"Health endpoint is not responding with 200 OK, the current status is {response.StatusCode} and the content {await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false)}");
+            }
+
+            if (this.Services == default)
+            {
+                // this is enough, we just care that the end point worked.
+                return HealthCheckResult.Healthy();
+            }
+
+            healthCheck = await response.Content.ReadFromJsonAsync<MiniStackHealthResponse>(cancellationToken).ConfigureAwait(false);
+        }
+        catch (HttpRequestException ex)
         {
-            // this is enough, we just care that the end point worked.
-            return HealthCheckResult.Healthy();
+            return new(context.Registration.FailureStatus, description: ex.Message);
         }
-
-        var healthCheck = await response.Content.ReadFromJsonAsync<MiniStackHealthResponse>(cancellationToken).ConfigureAwait(false);
 
         if (healthCheck is null)
         {

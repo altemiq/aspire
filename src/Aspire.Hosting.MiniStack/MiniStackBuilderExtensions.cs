@@ -188,6 +188,7 @@ public static partial class MiniStackBuilderExtensions
                     context.EnvironmentVariables["MINISTACK_REGION"] = region;
                 }
             })
+            .WithIconName("Stack")
             .WithDockerSock(() => serviceProvider ?? throw new InvalidOperationException())
             .PublishAsContainer();
 
@@ -645,12 +646,12 @@ public static partial class MiniStackBuilderExtensions
 
         return builder;
 
-        static void AddManagementLinks<T>(IResourceBuilder<T> resourceBuilder, EndpointReference endpoint, string displayText)
-            where T : IResourceWithEndpoints
+        static void AddManagementLinks<TResource>(IResourceBuilder<TResource> resourceBuilder, EndpointReference endpoint, string displayText)
+            where TResource : IResourceWithEndpoints
         {
             resourceBuilder.WithHidden();
 
-            resourceBuilder.ApplicationBuilder.OnBeforeStart((@event, ct) =>
+            resourceBuilder.ApplicationBuilder.OnBeforeStart((@event, _) =>
             {
                 foreach (var ministack in @event.Model.Resources.OfType<MiniStackServerResource>())
                 {

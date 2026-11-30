@@ -29,6 +29,9 @@ public class LocalStackServerResource(string name, string region) : ContainerRes
     /// <returns>The service names.</returns>
     public IEnumerable<string> GetServiceNames() => GetServiceNames(this.Services);
 
+    /// <inheritdoc/>
+    public override string ResourceTypeDisplayName => "LocalStack (AWS)";
+
     /// <summary>
     /// Gets the service names.
     /// </summary>
