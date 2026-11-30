@@ -12,5 +12,13 @@ namespace Grpc.ApiService;
 public class ExampleServer : Altemiq.Protobuf.Service.Example.ExampleBase
 {
     /// <inheritdoc />
-    public override Task<Google.Protobuf.WellKnownTypes.Empty> Accept(Altemiq.Protobuf.Service.ActualMessage request, Core.ServerCallContext context) => Task.FromResult(new Google.Protobuf.WellKnownTypes.Empty());
+    public override Task<Altemiq.Protobuf.Service.ActualResponse> Accept(Altemiq.Protobuf.Service.ActualMessage request, Core.ServerCallContext context) => Task.FromResult(
+        new Altemiq.Protobuf.Service.ActualResponse
+        {
+            Id = request.Id,
+            Description = request.Description,
+            Message = request.Message is { } message
+                ? new() { Id = message.Id, Description = message.Description }
+                : default,
+        });
 }

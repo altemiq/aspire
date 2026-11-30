@@ -7,6 +7,7 @@
   
   <ItemGroup Label="Altemiq">
     <PackageVersion Include="Altemiq" Version="2.0.0" />
+    <PackageVersion Include="Altemiq.Runtime" Version="2.0.0-beta.1" />
   </ItemGroup>
 
   <ItemGroup Label="Aspire">

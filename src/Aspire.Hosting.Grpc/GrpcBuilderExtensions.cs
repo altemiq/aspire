@@ -119,10 +119,20 @@ public static class GrpcBuilderExtensions
     public static IResourceBuilder<T> WithGrpcUI<T>(this IResourceBuilder<T> builder, Action<IResourceBuilder<T>, IResourceBuilder<GrpcUIContainerResource>>? configureContainer = null, string? containerName = default)
         where T : IResourceWithEndpoints => WithGrpcUI(
             builder,
-            (applicationBuilder, name) => applicationBuilder
-                .AddResource(new GrpcUIContainerResource(name))
-                .WithImage(Grpc.GrpcUIContainerImageTags.Image, Grpc.GrpcUIContainerImageTags.Tag)
-                .WithImageRegistry(Grpc.GrpcUIContainerImageTags.Registry),
+            (applicationBuilder, name) =>
+            {
+                var grpcUiResourceBuilder = applicationBuilder
+                    .AddResource(new GrpcUIContainerResource(name))
+                    .WithImage(Grpc.GrpcUIContainerImageTags.Image, Grpc.GrpcUIContainerImageTags.Tag)
+                    .WithImageRegistry(Grpc.GrpcUIContainerImageTags.Registry)
+                    .WithIconName("BranchRequest");
+
+                AddManagementLinks(grpcUiResourceBuilder, builder.Resource, grpcUiResourceBuilder.Resource.PrimaryEndpoint, "Test (gRPC UI - Container)");
+
+                grpcUiResourceBuilder.WithRelationship(builder.Resource, "Tester");
+
+                return grpcUiResourceBuilder;
+            },
             configureContainer,
             containerName);
 
@@ -138,7 +148,18 @@ public static class GrpcBuilderExtensions
     public static IResourceBuilder<T> WithGrpcUI<T>(this IResourceBuilder<T> builder, Action<IResourceBuilder<T>, IResourceBuilder<GrpcUIExecutableResource>>? configureExecutable = null, string? executableName = default)
         where T : IResourceWithEndpoints => WithGrpcUI(
             builder,
-            (applicationBuilder, name) => applicationBuilder.AddResource(new GrpcUIExecutableResource(name)),
+            (applicationBuilder, name) =>
+            {
+                var grpcUiResourceBuilder = applicationBuilder
+                    .AddResource(new GrpcUIExecutableResource(name))
+                    .WithIconName("BranchRequest");
+
+                AddManagementLinks(grpcUiResourceBuilder, builder.Resource, grpcUiResourceBuilder.Resource.PrimaryEndpoint, "Test (gRPC UI - Executable)");
+
+                grpcUiResourceBuilder.WithRelationship(builder.Resource, "Tester");
+
+                return grpcUiResourceBuilder;
+            },
             configureExecutable,
             executableName);
 
@@ -315,6 +336,27 @@ public static class GrpcBuilderExtensions
                 }
             }
         }
+    }
+
+    private static void AddManagementLinks<T, TParent>(IResourceBuilder<T> resourceBuilder, TParent parentResource, EndpointReference endpoint, string displayText)
+        where T : IResourceWithEndpoints
+        where TParent : IResource
+    {
+        resourceBuilder.WithHidden();
+
+        resourceBuilder.ApplicationBuilder.OnBeforeStart((_, __) =>
+        {
+            resourceBuilder.WithRelationship(parentResource, "Tests");
+
+            resourceBuilder.ApplicationBuilder.CreateResourceBuilder(parentResource).WithUrlForEndpoint(endpoint, url =>
+            {
+                url.Url = "/debug/grpcui/";
+                url.DisplayText = displayText;
+                url.DisplayOrder = 1;
+            });
+
+            return Task.CompletedTask;
+        });
     }
 
     private sealed class GrpcHealthCheck(global::Grpc.Net.Client.GrpcChannel channel) : Microsoft.Extensions.Diagnostics.HealthChecks.IHealthCheck, IDisposable

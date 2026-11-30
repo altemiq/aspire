@@ -4,7 +4,13 @@ package altemiq.protobuf;
 
 option csharp_namespace = "Altemiq.Protobuf.WellKnownTypes";
 
-message ImportedMessage
+message ImportedRequest
+{
+  int32 id = 1;
+  string description = 2;
+}
+
+message ImportedResponse
 {
   int32 id = 1;
   string description = 2;

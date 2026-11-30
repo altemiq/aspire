@@ -8,12 +8,19 @@ import "protobuf/referenced.proto";
 import "google/protobuf/empty.proto";
 
 service Example {
-  rpc Accept(ActualMessage) returns (google.protobuf.Empty);
+  rpc Accept(ActualMessage) returns (ActualResponse);
 }
 
 message ActualMessage
 {
   int32 id = 1;
   string description = 2;
-  altemiq.protobuf.ImportedMessage message = 3;
+  altemiq.protobuf.ImportedRequest message = 3;
+}
+
+message ActualResponse
+{
+  int32 id = 1;
+  string description = 2;
+  altemiq.protobuf.ImportedResponse message = 3;
 }
