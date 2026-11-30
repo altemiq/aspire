@@ -28,6 +28,7 @@ public static class MapServerExtensions
             .WithImage(MapServer.MapServerContainerImageTags.Image, MapServer.MapServerContainerImageTags.Tag)
             .WithImageRegistry(MapServer.MapServerContainerImageTags.Registry)
             .WithHttpEndpoint(targetPort: 80)
+            .WithIconName("Map")
             .WithEnvironment("MS_DEBUGLEVEL", "5");
     }
 
@@ -48,6 +49,7 @@ public static class MapServerExtensions
             .WithImage("placeholder", "latest") // Image name will be replaced by WithDockerfile.
             .WithDockerfile(contextPath, dockerfilePath, stage)
             .WithHttpEndpoint(targetPort: 80)
+            .WithIconName("Map")
             .WithEnvironment("MS_DEBUGLEVEL", "5");
     }
 }

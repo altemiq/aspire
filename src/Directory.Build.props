@@ -5,7 +5,7 @@
     <IsPackable>true</IsPackable>
     <Authors>rsking,jposey</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <VersionPrefix>$(VerAspire_Hosting)</VersionPrefix>
+    <VersionPrefix>$(VerAspire_Hosting).1</VersionPrefix>
   </PropertyGroup>
 
   <PropertyGroup>

@@ -28,6 +28,7 @@ public static partial class ResourceBuilderExtensions
     {
         var profiles = builder
             .AddResource<AWS.IAWSProfileConfig>(new AWS.AWSProfileConfig { Name = name ?? "aws-config" })
+            .WithIconName("DocumentSettings")
             .WithInitialState(new()
             {
                 ResourceType = "Configuration",
