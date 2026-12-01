@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Altemiq.Runtime" VersionOverride="2.0.0-beta" />
+    <PackageReference Include="Altemiq.Runtime" VersionOverride="2.0.0" />
     <PackageReference Include="Aspire.Hosting" />
     
     <!-- The gRPC reference here should line up with the gRPC references in Aspire.Hosting -->
